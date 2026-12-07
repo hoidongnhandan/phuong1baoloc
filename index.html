@@ -813,19 +813,19 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
                 </div>
 
                 <div>
-                    <label for="citizenPhone">SỐ ĐIỆN THOẠI (NẾU CÓ)</label>
-                    <input id="citizenPhone" type="tel" maxlength="20"
+                    <label for="citizenPhone">SỐ ĐIỆN THOẠI *</label>
+                    <input id="citizenPhone" required type="tel" maxlength="20"
                         autocomplete="tel" placeholder="Nhập số điện thoại">
                 </div>
 
                 <div class="full">
-                    <label for="citizenAddress">ĐỊA CHỈ LIÊN HỆ (KHÔNG BẮT BUỘC)</label>
-                    <input id="citizenAddress" maxlength="500"
+                    <label for="citizenAddress">ĐỊA CHỈ LIÊN HỆ *</label>
+                    <input id="citizenAddress" required maxlength="500"
                         autocomplete="street-address"
-                        placeholder="Số nhà, đường, tổ dân phố, phường...">
+                        placeholder="Số nhà, đường, tổ dân phố, xã/phường, tỉnh/thành phố">
                 </div>
 
-                <div class="full"><small>Cung cấp ít nhất một phương thức liên hệ: điện thoại hoặc email.</small></div><div><label for="petitionArea">ĐỊA BÀN PHÁT SINH *</label><select id="petitionArea" required><option value="">-- Chọn --</option><option>Tổ dân phố 1</option><option>Tổ dân phố 2</option><option>Tổ dân phố 3</option><option>Tổ dân phố 4</option><option>Tổ dân phố 5</option><option>Tổ dân phố 6 Lộc Phát</option><option>Tổ dân phố 7 Lộc Phát</option><option>Tổ dân phố 8 Lộc Phát</option><option>Tổ dân phố 9 Lộc Phát</option><option>Tổ dân phố 10 Lộc Phát</option><option>Tổ dân phố 11 Lộc Phát</option><option>Tổ dân phố 12 Lộc Phát</option><option>Tổ dân phố 13 Lộc Phát</option><option>Tổ dân phố 14 Lộc Phát</option><option>Tổ dân phố 15 Lộc Phát</option><option>Tổ dân phố 16 Lộc Phát</option><option>Tổ dân phố Thanh Hương</option><option>Tổ dân phố Thanh Xuân 1</option><option>Tổ dân phố Thanh Xuân 2</option><option>Tổ dân phố Tân Bình</option><option>Tổ dân phố Tân Hương</option><option>Phường 1 Bảo Lộc</option><option>Liên quan nhiều tổ dân phố</option><option>Ngoài địa bàn phường</option><option>Chưa xác định</option></select></div><div><label for="petitionField">LĨNH VỰC *</label><select id="petitionField" required><option value="">-- Chọn --</option><option>Đất đai, quy hoạch</option><option>Xây dựng, trật tự đô thị</option><option>Giao thông, hạ tầng kỹ thuật</option><option>Môi trường, vệ sinh</option><option>Tài chính, ngân sách</option><option>Văn hóa, giáo dục, y tế</option><option>An sinh xã hội, chính sách</option><option>Cải cách hành chính</option><option>An ninh, trật tự</option><option>Nông nghiệp, kinh tế</option><option>Lĩnh vực khác</option><option>Khoa học, công nghệ</option></select></div><div class="full"><label for="petitionLocation">ĐỊA ĐIỂM PHÁT SINH (NẾU CÓ)</label><input id="petitionLocation" maxlength="500" placeholder="Tên đường, khu vực, công trình..."></div><div class="full">
+                <div class="full"><small>Cung cấp số điện thoại và địa chỉ đầy đủ để liên hệ, gửi văn bản trả lời. Email không bắt buộc.</small></div><div><label for="petitionArea">ĐỊA BÀN PHÁT SINH *</label><select id="petitionArea" required><option value="">-- Chọn --</option><option>Tổ dân phố 1</option><option>Tổ dân phố 2</option><option>Tổ dân phố 3</option><option>Tổ dân phố 4</option><option>Tổ dân phố 5</option><option>Tổ dân phố 6 Lộc Phát</option><option>Tổ dân phố 7 Lộc Phát</option><option>Tổ dân phố 8 Lộc Phát</option><option>Tổ dân phố 9 Lộc Phát</option><option>Tổ dân phố 10 Lộc Phát</option><option>Tổ dân phố 11 Lộc Phát</option><option>Tổ dân phố 12 Lộc Phát</option><option>Tổ dân phố 13 Lộc Phát</option><option>Tổ dân phố 14 Lộc Phát</option><option>Tổ dân phố 15 Lộc Phát</option><option>Tổ dân phố 16 Lộc Phát</option><option>Tổ dân phố Thanh Hương</option><option>Tổ dân phố Thanh Xuân 1</option><option>Tổ dân phố Thanh Xuân 2</option><option>Tổ dân phố Tân Bình</option><option>Tổ dân phố Tân Hương</option><option>Phường 1 Bảo Lộc</option><option>Liên quan nhiều tổ dân phố</option><option>Ngoài địa bàn phường</option><option>Chưa xác định</option></select></div><div><label for="petitionField">LĨNH VỰC *</label><select id="petitionField" required><option value="">-- Chọn --</option><option>Đất đai, quy hoạch</option><option>Xây dựng, trật tự đô thị</option><option>Giao thông, hạ tầng kỹ thuật</option><option>Môi trường, vệ sinh</option><option>Tài chính, ngân sách</option><option>Văn hóa, giáo dục, y tế</option><option>An sinh xã hội, chính sách</option><option>Cải cách hành chính</option><option>An ninh, trật tự</option><option>Nông nghiệp, kinh tế</option><option>Lĩnh vực khác</option><option>Khoa học, công nghệ</option></select></div><div class="full">
                     <label for="petitionTitle">TIÊU ĐỀ <span class="required">*</span></label>
                     <input id="petitionTitle" required maxlength="300"
                         placeholder="Nhập tiêu đề kiến nghị">
@@ -835,7 +835,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
                     <label for="petitionContent">NỘI DUNG <span class="required">*</span></label>
                     <textarea id="petitionContent" required maxlength="20000"
                         rows="9"
-                        placeholder="Trình bày nội dung phản ánh, kiến nghị và đề xuất..."></textarea>
+                        placeholder="Trình bày sự việc, địa điểm phát sinh (nếu có), nội dung kiến nghị và đề xuất..."></textarea>
                 </div>
 
                 <div class="full">
@@ -1962,7 +1962,7 @@ async function submitPetition(event){
         const phone=val("citizenPhone");
         const digits=phone.replace(/\D/g,"");
 
-        if(phone && (!/^\+?[\d\s().-]+$/.test(phone)||
+        if(!phone || (!/^\+?[\d\s().-]+$/.test(phone)||
             digits.length<8||digits.length>15)){
             throw new Error("Số điện thoại không hợp lệ.");
         }
@@ -1976,7 +1976,7 @@ async function submitPetition(event){
             email:val("citizenEmail"),
             phone,
             address:val("citizenAddress"),
-            area:val("petitionArea"),field:val("petitionField"),location:val("petitionLocation"),
+            area:val("petitionArea"),field:val("petitionField"),location:"",
             title:val("petitionTitle"),
             content:val("petitionContent"),
             createdAt:now(),
@@ -1986,7 +1986,7 @@ async function submitPetition(event){
             attachments:[]
         };
 
-        if(!petition.name||(!petition.email&&!petition.phone)||!petition.area||!petition.field||!petition.title||
+        if(!petition.name||!petition.phone||!petition.address||!petition.area||!petition.field||!petition.title||
            !petition.content||!$("consent").checked){
             throw new Error("Vui lòng điền đầy đủ thông tin bắt buộc.");
         }
@@ -3189,10 +3189,10 @@ function renderDashboard(){
  plot('statusChart',grouped(actual,'status'),'doughnut');plot('fieldChart',grouped(actual,'field'));plot('areaChart',grouped(actual,'area'));plot('agencyChart',grouped(actual,'agency'));plot('meetingChart',grouped(actual,'meeting'));plot('followChart',[['Hoàn thành theo dõi',t.done],['Cần giám sát',t.follow]],'doughnut');
  $('summaryTable').innerHTML=['field','agency','meeting','area'].map((k,i)=>{const g=grouped(actual,k);if(g.length<2)return '';return `<h3>${['Theo lĩnh vực','Theo đơn vị tham mưu','Theo đợt tiếp xúc / nguồn','Theo địa bàn'][i]}</h3><div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Tổng</th><th>Đã phản hồi</th><th>Chưa phản hồi</th><th>Hoàn thành theo dõi</th><th>Cần giám sát</th></tr></thead><tbody>${g.map(([name])=>{const v=metrics(actual.filter(r=>(r[k]||'Chưa phân loại')===name));return `<tr><td>${esc(name)}</td><td>${v.actual}</td><td>${v.replied}</td><td>${v.pending}</td><td>${v.done}</td><td>${v.follow}</td></tr>`;}).join('')}</tbody></table></div>`;}).join('')||empty();
 }
-const intakeHeaders=['Mã kiến nghị','Ngày tiếp nhận','Nguồn tiếp nhận','Đợt/Hội nghị tiếp xúc cử tri','Họ tên/đại diện (nếu cần)','Thông tin liên hệ (nếu cần)','Địa bàn/TDP','Địa điểm phát sinh','Lĩnh vực','Nội dung kiến nghị (tóm tắt, rõ ý)','Tài liệu kèm theo/đường dẫn lưu trữ','Số lượng ý kiến cùng nội dung','Đơn vị/cơ quan có thẩm quyền dự kiến','Phân loại thẩm quyền','Người/đầu mối ghi nhận'];
+const intakeHeaders=['Mã kiến nghị','Ngày tiếp nhận','Nguồn tiếp nhận','Đợt/Hội nghị tiếp xúc cử tri','Họ tên/đại diện (nếu cần)','Thông tin liên hệ (nếu cần)','Địa bàn/TDP','Địa điểm phát sinh','Lĩnh vực','Nội dung kiến nghị (tóm tắt, rõ ý)','Tài liệu kèm theo/đường dẫn lưu trữ','Số lượng ý kiến cùng nội dung','Đơn vị/cơ quan có thẩm quyền dự kiến','Phân loại thẩm quyền','Người/đầu mối ghi nhận','Địa chỉ liên hệ (nội bộ)'];
 function addSheet(wb,name,rows){const sh=XLSX.utils.aoa_to_sheet(rows,{cellDates:true,dateNF:"dd/mm/yyyy"});sh['!cols']=Array.from({length:Math.max(...rows.map(r=>r.length))},(_,i)=>({wch:i===9?70:25}));XLSX.utils.book_append_sheet(wb,sh,name);}
 function excelDate(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';return new Date(+m[1],+m[2]-1,+m[3]);}
-function intakeRows(){return (CONFIG.online?inbox:loadLocal(LOCAL_INBOX)).map(r=>{const c=syncState()[syncCode(r.code)]?.current||{};return [r.code,excelDate(r.createdAt),'Trang thông tin điện tử','Kiến nghị trực tuyến',r.name,[r.email,r.phone].filter(Boolean).join(' / '),c.area||r.area||'',r.location||'',c.field||r.field||'', [r.title,r.content].filter(Boolean).join(' — '),(r.attachments||[]).map(x=>x.name).join('; '),1,c.agency||'','','HĐND Phường 1 Bảo Lộc'];});}
+function intakeRows(){return (CONFIG.online?inbox:loadLocal(LOCAL_INBOX)).map(r=>{const c=syncState()[syncCode(r.code)]?.current||{};return [r.code,excelDate(r.createdAt),'Trang thông tin điện tử','Kiến nghị trực tuyến',r.name,[r.email,r.phone].filter(Boolean).join(' / '),c.area||r.area||'',r.location||'',c.field||r.field||'', [r.title,r.content].filter(Boolean).join(' — '),(r.attachments||[]).map(x=>x.name).join('; '),1,c.agency||'','','HĐND Phường 1 Bảo Lộc',r.address||''];});}
 function exportInbox(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new();addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN'],['Dữ liệu nội bộ - kiểm tra trước khi nhập sổ'],[],intakeHeaders,...intakeRows()]);XLSX.writeFile(w,'Kien_nghi_truc_tuyen.xlsx');}
 function downloadTemplate(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new();addSheet(w,'09_DU_LIEU_WEB',[fields.map(x=>x[1])]);addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN'],[],[],intakeHeaders]);XLSX.writeFile(w,'Mau_kien_nghi.xlsx');}
 function exportExcel(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new(), data=filteredDashboard(), t=metrics(data);addSheet(w,'09_DU_LIEU_WEB',[fields.map(x=>x[1]),...publicRecords.map(r=>fields.map(([k])=>r[k]||''))]);addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN'],['Dữ liệu nội bộ'],[],intakeHeaders,...intakeRows()]);addSheet(w,'06_DASHBOARD',[['Chỉ tiêu','Số lượng'],['Tổng mã',t.total],['Kiến nghị thực tế',t.actual],['Đã phản hồi',t.replied],['Chưa phản hồi',t.pending],['Hoàn thành theo dõi',t.done],['Cần giám sát',t.follow],['Không thuộc đối tượng',t.excluded]]);addSheet(w,'THEO_DOI_TONG_HOP',[['Mã','Lĩnh vực','Địa bàn','Đợt / nguồn','Đơn vị tham mưu','Kết quả','Ngày phản hồi','Tiếp tục theo dõi','Cảnh báo'],...data.map(r=>[r.code,r.field,r.area,r.meeting,r.agency,r.status,excelDate(r.date),r.follow,r.progress])]);for(const [key,name] of [['field','THEO_LINH_VUC'],['agency','THEO_DON_VI'],['meeting','THEO_DOT_TXCT'],['area','THEO_DIA_BAN']]){const actual=data.filter(r=>r.status!=='Không thuộc đối tượng kiến nghị');addSheet(w,name,[['Nhóm','Tổng','Đã phản hồi','Chưa phản hồi','Hoàn thành theo dõi','Cần giám sát'],...grouped(actual,key).map(([k])=>{const v=metrics(actual.filter(r=>(r[key]||'Chưa phân loại')===k));return [k,v.actual,v.replied,v.pending,v.done,v.follow];})]);}for(const [key,name] of [['status','THEO_KET_QUA'],['progress','THEO_TIEN_DO'],['source','THEO_NGUON']])addSheet(w,name,[['Nhóm','Số lượng'],...grouped(data,key)]);addSheet(w,'CAN_DON_DOC',[['Mã','Địa bàn','Lĩnh vực','Đơn vị tham mưu','Kết quả','Cảnh báo'],...data.filter(r=>r.status!=='Không thuộc đối tượng kiến nghị'&&r.follow!=='Không').map(r=>[r.code,r.area,r.field,r.agency,r.status,r.progress])]);XLSX.writeFile(w,'Tong_hop_kien_nghi_HDND.xlsx');}
