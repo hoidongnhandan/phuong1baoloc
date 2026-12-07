@@ -1566,14 +1566,8 @@ function formatDate(value){
     return isNaN(d.getTime())?String(value):d.toLocaleString("vi-VN");
 }
 
-function makeCode(prefix="KN"){
-    const random=Array.from(
-        crypto.getRandomValues(new Uint8Array(10)),
-        n=>n.toString(16).padStart(2,"0")
-    ).join("").toUpperCase();
-
-    return prefix+"-"+new Date().getFullYear()+"-"+random;
-}
+function intakeYear(){return new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());}
+function sequentialCode(year,n){if(!Number.isSafeInteger(n)||n<1||n>9999)throw Error('Đã hết số thứ tự tiếp nhận trong năm.');return `KN-${year}-TT-${String(n).padStart(4,'0')}`;}
 
 function message(id,text,type="success"){
     $(id).innerHTML=`<div class="notice ${type}">${esc(text)}</div>`;
@@ -1967,7 +1961,7 @@ async function submitPetition(event){
             throw new Error("Số điện thoại không hợp lệ.");
         }
 
-        code=makeCode();
+        // Mã được cấp trong giao dịch tiếp nhận.
 
         const petition={
             id:code,
@@ -1997,30 +1991,27 @@ async function submitPetition(event){
 
             petition.ownerUid=currentUser.uid;
 
-            const batch=db.batch();
-
-            batch.set(
-                db.collection("petitions").doc(code),
-                petition
-            );
-
-            batch.set(
-                db.collection("tracking").doc(code),
-                {
-                    code,
-                    ownerUid:currentUser.uid,
-                    status:"Đã tiếp nhận",
-                    createdAt:petition.createdAt
-                }
-            );
-
-            await batch.commit();
+            const year=intakeYear();
+            const counter=db.collection('intakeCounters').doc(year);
+            code=await db.runTransaction(async tx=>{
+                const snap=await tx.get(counter);
+                const n=(snap.exists?snap.data().last:0)+1;
+                const nextCode=sequentialCode(year,n);
+                const ref=db.collection('petitions').doc(nextCode);
+                const tracking=db.collection('tracking').doc(nextCode);
+                tx.set(counter,{last:n,lastCode:nextCode,ownerUid:currentUser.uid});
+                tx.set(ref,{...petition,id:nextCode,code:nextCode});
+                tx.set(tracking,{code:nextCode,ownerUid:currentUser.uid,status:'Đã tiếp nhận',createdAt:petition.createdAt});
+                return nextCode;
+            });
+            petition.id=petition.code=code;
 
             saved=true;
 
         }else{
 
 
+            throw Error("Cần kết nối Firebase để cấp mã kiến nghị chính thức.");
             const next=[petition,...loadLocal(LOCAL_INBOX)];
 
             saveLocal(LOCAL_INBOX,next);
@@ -3220,7 +3211,7 @@ async function saveProcess(event){event.preventDefault();if(!requireAdmin()||!se
 function showSyncHistory(code){if(!requireAdmin())return;const h=syncState()[syncCode(code)]?.history||[];alert(h.map(x=>`Phiên bản ${x.version} | ${x.at} | ${x.origin}\n${x.before?.status||''} → ${x.after.status}\n${x.after.document||''}\n${x.after.answer||''}`).join('\n\n')||'Chưa có lịch sử cập nhật.');}
 function exportChanges(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'28_DONG_BO_WEB',[['Mã','Phiên bản','Trạng thái','Đơn vị tham mưu','Ngày phản hồi','Văn bản','Nội dung phản hồi','Tiếp tục theo dõi'],...Object.entries(syncState()).filter(([k,v])=>v.dirty).map(([k,v])=>[k,v.version,v.current.status,v.current.agency,excelDate(v.current.date),v.current.document,v.current.answer,v.current.follow])]);XLSX.writeFile(w,'Cap_nhat_ve_Excel.xlsx');}
 function exportHistory(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'27_LICH_SU_GIAI_QUYET',[['Mã','Phiên bản','Thời điểm','Nguồn','Kết quả trước','Kết quả sau','Đơn vị tham mưu','Số hiệu văn bản','Ngày phản hồi','Nội dung phản hồi trước','Nội dung phản hồi sau','Tiếp tục theo dõi'],...Object.entries(syncState()).flatMap(([k,v])=>(v.history||[]).map(h=>[k,h.version,h.at,h.origin,h.before?.status||'',h.after?.status||'',h.after?.agency||'',h.after?.document||'',excelDate(h.after?.date),h.before?.answer||'',h.after?.answer||'',h.after?.follow||'']))]);XLSX.writeFile(w,'Lich_su_giai_quyet.xlsx');}
-function backupSync(){if(!requireAdmin())return;const url=URL.createObjectURL(new Blob([JSON.stringify({sync:syncState(),public:publicRecords,inbox:CONFIG.online?inbox:loadLocal(LOCAL_INBOX)},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='HDND_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function backupSync(){if(!requireAdmin())return;try{const counters={};if(CONFIG.online){const snap=await db.collection('intakeCounters').get();snap.forEach(d=>counters[d.id]=d.data());}const url=URL.createObjectURL(new Blob([JSON.stringify({sync:syncState(),public:publicRecords,inbox:CONFIG.online?inbox:loadLocal(LOCAL_INBOX),intakeCounters:counters},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='HDND_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){alert('Không thể sao lưu: '+e.message);}}
 
 initSystem().catch(e=>message("systemNotice","Không khởi tạo được: "+e.message,"error"));
 
