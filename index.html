@@ -661,75 +661,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 </style>
 </head>
 
-<body><details class="panel"><summary>Hướng dẫn cấu hình Firebase và sao chép Firestore Rules</summary><p>Bật Email/Password và Anonymous, tạo tài khoản quản trị, xác minh email. Tạo Firestore ở Production mode rồi dán quy tắc dưới đây. Chỉ thử bằng dữ liệu giả lập.</p><textarea id="firebaseRulesCopy" readonly rows="18" style="width:100%;font-family:monospace">rules_version = &#x27;2&#x27;;
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    function admin() {
-      return request.auth != null
-        &amp;&amp; request.auth.token.email_verified == true
-        &amp;&amp; request.auth.token.email
-          == &quot;hdndp1baoloc@lamdong.gov.vn&quot;;
-    }
-
-    match /syncPetitions/{id} { allow read, write: if admin(); }
-    match /petitions/{id} {
-      allow create: if request.auth != null
-        &amp;&amp; request.resource.data.keys().hasOnly([
-          &quot;id&quot;,&quot;code&quot;,&quot;ownerUid&quot;,&quot;name&quot;,&quot;email&quot;,&quot;phone&quot;,
-          &quot;address&quot;,&quot;title&quot;,&quot;content&quot;,&quot;createdAt&quot;,&quot;source&quot;,
-          &quot;status&quot;,&quot;public&quot;,&quot;attachments&quot;
-        ])
-        &amp;&amp; request.resource.data.ownerUid == request.auth.uid
-        &amp;&amp; request.resource.data.code == id
-        &amp;&amp; request.resource.data.id == id
-        &amp;&amp; request.resource.data.status == &quot;Đã tiếp nhận&quot;
-        &amp;&amp; request.resource.data.public == false
-        &amp;&amp; request.resource.data.name is string
-        &amp;&amp; request.resource.data.name.size() &gt; 0
-        &amp;&amp; request.resource.data.name.size() &lt;= 150
-        &amp;&amp; request.resource.data.email is string
-        &amp;&amp; request.resource.data.email.size() &lt;= 254
-        &amp;&amp; request.resource.data.phone is string
-        &amp;&amp; request.resource.data.phone.size() &lt;= 20
-        &amp;&amp; request.resource.data.address is string
-        &amp;&amp; request.resource.data.address.size() &lt;= 500
-        &amp;&amp; request.resource.data.title is string
-        &amp;&amp; request.resource.data.title.size() &lt;= 300
-        &amp;&amp; request.resource.data.content is string
-        &amp;&amp; request.resource.data.content.size() &gt; 0
-        &amp;&amp; request.resource.data.content.size() &lt;= 20000
-        &amp;&amp; request.resource.data.attachments is list
-        &amp;&amp; request.resource.data.attachments.size() &lt;= 3;
-
-      allow read, update, delete: if admin();
-    }
-
-    match /publicPetitions/{id} {
-      allow read: if true;
-      allow write: if admin();
-    }
-
-    match /tracking/{id} {
-      allow create: if request.auth != null
-        &amp;&amp; request.resource.data.keys().hasOnly([
-          &quot;code&quot;,&quot;ownerUid&quot;,&quot;status&quot;,&quot;createdAt&quot;
-        ])
-        &amp;&amp; request.resource.data.ownerUid == request.auth.uid
-        &amp;&amp; request.resource.data.code == id
-        &amp;&amp; request.resource.data.status == &quot;Đã tiếp nhận&quot;
-        &amp;&amp; getAfter(
-          /databases/$(database)/documents/petitions/$(id)
-        ).data.ownerUid == request.auth.uid;
-
-      allow get: if request.auth != null
-        &amp;&amp; (admin()
-          || resource.data.ownerUid == request.auth.uid);
-
-      allow list, update, delete: if admin();
-    }
-  }
-}</textarea><button class="btn btn-light" onclick="document.getElementById('firebaseRulesCopy').select();document.execCommand('copy')">Sao chép Rules</button></details>
+<body>
 
 <div class="topbar">
     <div class="topbar-inner">
