@@ -658,6 +658,8 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 .hero h2,.hero p,.hero .eyebrow{color:white}.hero p{opacity:.88}.hero .eyebrow{color:#f8d98e}.hero .btn-light{background:#ffffffed;color:#123b63}.hero .btn-green{background:#0b9b78}.hero .search input{background:#fff;color:#123b63}
 .panel{border:1px solid #e1eaf2;border-radius:22px}.panel h3{letter-spacing:-.3px}.stat{border:0;border-radius:20px;background:linear-gradient(145deg,#fff 20%,color-mix(in srgb,currentColor 10%,white));border-bottom:3px solid currentColor;transition:transform .2s}.stat:hover{transform:translateY(-3px)}.stat-icon{background:color-mix(in srgb,currentColor 12%,white)}.stat small{color:#334155;font-weight:600}.stats{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.btn{border-radius:12px}.btn:hover{transform:translateY(-1px)}.upload{background:linear-gradient(130deg,#edf8ff,#f0fdf4);border-radius:20px}th{background:#e4f0f7}tbody tr:nth-child(even){background:#f8fbfd}.table-wrap{margin-bottom:18px}.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}.chart{height:340px}.badge{white-space:normal}#mappingFields{display:none}#excelOptions>label,#sheetSelect,#headerRow{display:none}#dashboard .panel[hidden]{display:none}
 @media(max-width:1000px){.grid2{grid-template-columns:1fr}}@media(max-width:600px){.hero{padding:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat strong{font-size:26px}.chart{height:300px}}@media print{.hero{background:white;color:#123b63}.hero h2,.hero p,.hero .eyebrow{color:#123b63}}
+
+.table-wrap td:first-child{overflow-wrap:anywhere;min-width:130px}.table-wrap .btn{white-space:nowrap;min-width:52px}
 </style>
 </head>
 
@@ -830,21 +832,6 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
                 </div>
 
                 <div class="full">
-                    <label for="petitionFiles">FILES ĐÍNH KÈM</label>
-                    <div class="upload">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <p>Chọn tài liệu, hình ảnh liên quan đến kiến nghị</p>
-                        <small class="muted">
-                            PDF, Word, Excel, JPG, PNG.
-                            Tối đa 3 tệp, dung lượng 5 MB/tệp.
-                        </small>
-                        <input id="petitionFiles" type="file" multiple
-                            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
-                        <div id="fileList" class="muted"></div>
-                    </div>
-                </div>
-
-                <div class="full">
                     <label for="petitionContent">NỘI DUNG <span class="required">*</span></label>
                     <textarea id="petitionContent" required maxlength="20000"
                         rows="9"
@@ -860,7 +847,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 
                     <div class="notice">
                         <i class="fa-solid fa-shield-halved"></i>
-                        Thông tin cá nhân và tài liệu đính kèm không được
+                        Thông tin cá nhân không được
                         công khai tự động. Nội dung kiến nghị được công khai
                         sau khi quản trị viên kiểm tra và biên tập.
                     </div>
@@ -1001,7 +988,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
     <div class="panel">
         <h3>Đối với cử tri và Nhân dân</h3>
         <p>1. Chọn chức năng Gửi kiến nghị cử tri.</p>
-        <p>2. Điền đầy đủ thông tin và đính kèm tài liệu nếu có.</p>
+        <p>2. Điền đầy đủ thông tin và trình bày rõ nội dung kiến nghị.</p>
         <p>3. Gửi kiến nghị và lưu lại mã tiếp nhận.</p>
         <p>4. Sử dụng mã tiếp nhận để theo dõi trạng thái xử lý.</p>
         <p>5. Tra cứu kết quả giải quyết đã được công khai.</p>
@@ -1233,10 +1220,18 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
                     <label>Trạng thái xử lý</label>
                     <select id="processStatus">
                         <option>Đã tiếp nhận</option>
-                        <option>Đang giải quyết</option>
-                        <option>Đã giải quyết</option>
-                        <option>Chưa giải quyết</option>
-                        <option>Chưa xác định</option>
+                        <option>Chưa có phản hồi</option>
+                        <option>Đang thực hiện</option>
+                        <option>Đã thực hiện xong</option>
+                        <option>Đã giải quyết dứt điểm</option>
+                        <option>Đã giải trình, hướng dẫn</option>
+                        <option>Chuyển cơ quan có thẩm quyền</option>
+                        <option>Chờ bố trí nguồn lực</option>
+                        <option>Chưa đủ cơ sở giải quyết</option>
+                        <option>Chờ hướng dẫn của cấp trên</option>
+                        <option>Không có cơ sở giải quyết</option>
+                        <option>Đã giải quyết một phần</option>
+                        <option>Không thuộc đối tượng kiến nghị</option>
                     </select>
                 </div>
 
@@ -1945,46 +1940,7 @@ function showPage(name){
    07. TIẾP NHẬN KIẾN NGHỊ CỬ TRI
    ========================================================= */
 
-function validateFiles(files){
-
-    const allowed=/\.(pdf|doc|docx|xls|xlsx|jpg|jpeg|png)$/i;
-
-    if(files.length>3){
-        throw new Error("Chỉ được đính kèm tối đa 3 tệp.");
-    }
-
-    for(const file of files){
-
-        if(!allowed.test(file.name)){
-            throw new Error("Định dạng tệp không được hỗ trợ: "+file.name);
-        }
-
-        if(file.size>5*1024*1024){
-            throw new Error("Tệp vượt quá 5 MB: "+file.name);
-        }
-    }
-}
-
-$("petitionFiles").addEventListener("change",()=>{
-
-    try{
-        const files=[...$("petitionFiles").files];
-
-        validateFiles(files);
-
-        $("fileList").textContent=files.map(file=>
-            file.name+" ("+Math.round(file.size/1024)+" KB)"
-        ).join(" • ");
-
-    }catch(e){
-        alert(e.message);
-        $("petitionFiles").value="";
-        $("fileList").textContent="";
-    }
-});
-
 $("petitionForm").addEventListener("reset",()=>{
-    $("fileList").textContent="";
     $("submitMessage").innerHTML="";
 });
 
@@ -2002,9 +1958,6 @@ async function submitPetition(event){
 
     try{
 
-        const files=[...$("petitionFiles").files];
-
-        validateFiles(files);
 
         const phone=val("citizenPhone");
         const digits=phone.replace(/\D/g,"");
@@ -2040,28 +1993,9 @@ async function submitPetition(event){
 
         if(CONFIG.online){
 
-            if(files.length) throw new Error("Chưa kích hoạt lưu trữ tệp. Vui lòng bỏ tệp đính kèm để thử nghiệm.");
             const currentUser=await ensureUser();
 
             petition.ownerUid=currentUser.uid;
-
-            for(let i=0;i<files.length;i++){
-
-                const file=files[i];
-
-                const path=
-                    `petitionFiles/${currentUser.uid}/${code}/${i}`;
-
-                await storage.ref(path).put(file,{
-                    contentType:file.type||"application/octet-stream"
-                });
-
-                petition.attachments.push({
-                    name:file.name,
-                    size:file.size,
-                    path
-                });
-            }
 
             const batch=db.batch();
 
@@ -2086,11 +2020,6 @@ async function submitPetition(event){
 
         }else{
 
-            if(files.length){
-                throw new Error(
-                    "Chế độ thử nghiệm chưa lưu tệp đính kèm. Cần kết nối Firebase Storage."
-                );
-            }
 
             const next=[petition,...loadLocal(LOCAL_INBOX)];
 
@@ -2197,7 +2126,7 @@ async function sendOfficialEmail(petition){
         sent:true,
         text:"Dịch vụ gửi thư đã chấp nhận thông báo gửi đến "+
             CONFIG.officialEmail+
-            ". Tài liệu đính kèm được lưu trong khu vực quản trị."
+            "."
     };
 }
 
@@ -2270,7 +2199,7 @@ function renderPublicTable(data,admin=false){
                     <th>Mã kiến nghị</th>
                     <th>Địa bàn / Lĩnh vực</th>
                     <th style="min-width:250px">Nội dung kiến nghị</th>
-                    <th>Cơ quan giải quyết</th>
+                    <th>Cơ quan tham mưu giải quyết</th>
                     <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
@@ -3260,11 +3189,12 @@ function renderDashboard(){
  $('summaryTable').innerHTML=['field','agency','meeting','area'].map((k,i)=>{const g=grouped(actual,k);if(g.length<2)return '';return `<h3>${['Theo lĩnh vực','Theo đơn vị tham mưu','Theo đợt tiếp xúc / nguồn','Theo địa bàn'][i]}</h3><div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Tổng</th><th>Đã phản hồi</th><th>Chưa phản hồi</th><th>Hoàn thành theo dõi</th><th>Cần giám sát</th></tr></thead><tbody>${g.map(([name])=>{const v=metrics(actual.filter(r=>(r[k]||'Chưa phân loại')===name));return `<tr><td>${esc(name)}</td><td>${v.actual}</td><td>${v.replied}</td><td>${v.pending}</td><td>${v.done}</td><td>${v.follow}</td></tr>`;}).join('')}</tbody></table></div>`;}).join('')||empty();
 }
 const intakeHeaders=['Mã kiến nghị','Ngày tiếp nhận','Nguồn tiếp nhận','Đợt/Hội nghị tiếp xúc cử tri','Họ tên/đại diện (nếu cần)','Thông tin liên hệ (nếu cần)','Địa bàn/TDP','Địa điểm phát sinh','Lĩnh vực','Nội dung kiến nghị (tóm tắt, rõ ý)','Tài liệu kèm theo/đường dẫn lưu trữ','Số lượng ý kiến cùng nội dung','Đơn vị/cơ quan có thẩm quyền dự kiến','Phân loại thẩm quyền','Người/đầu mối ghi nhận'];
-function addSheet(wb,name,rows){const sh=XLSX.utils.aoa_to_sheet(rows);sh['!cols']=Array.from({length:Math.max(...rows.map(r=>r.length))},(_,i)=>({wch:i===9?70:25}));XLSX.utils.book_append_sheet(wb,sh,name);}
-function intakeRows(){return (CONFIG.online?inbox:loadLocal(LOCAL_INBOX)).map(r=>[r.code,String(r.createdAt||'').slice(0,10),'Website','Kiến nghị trực tuyến',r.name,[r.email,r.phone].filter(Boolean).join(' / '),r.area||'',r.address||'',r.field||'',r.content,(r.attachments||[]).map(x=>x.name).join('; '),1,'','','HĐND Phường 1 Bảo Lộc']);}
+function addSheet(wb,name,rows){const sh=XLSX.utils.aoa_to_sheet(rows,{cellDates:true,dateNF:"dd/mm/yyyy"});sh['!cols']=Array.from({length:Math.max(...rows.map(r=>r.length))},(_,i)=>({wch:i===9?70:25}));XLSX.utils.book_append_sheet(wb,sh,name);}
+function excelDate(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';return new Date(+m[1],+m[2]-1,+m[3]);}
+function intakeRows(){return (CONFIG.online?inbox:loadLocal(LOCAL_INBOX)).map(r=>{const c=syncState()[syncCode(r.code)]?.current||{};return [r.code,excelDate(r.createdAt),'Website','Kiến nghị trực tuyến',r.name,[r.email,r.phone].filter(Boolean).join(' / '),c.area||r.area||'',r.address||'',c.field||r.field||'',r.content,(r.attachments||[]).map(x=>x.name).join('; '),1,c.agency||'','','HĐND Phường 1 Bảo Lộc'];});}
 function exportInbox(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new();addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN'],['Dữ liệu nội bộ - kiểm tra trước khi nhập sổ'],[],intakeHeaders,...intakeRows()]);XLSX.writeFile(w,'Kien_nghi_truc_tuyen.xlsx');}
 function downloadTemplate(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new();addSheet(w,'09_DU_LIEU_WEB',[fields.map(x=>x[1])]);addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN'],[],[],intakeHeaders]);XLSX.writeFile(w,'Mau_kien_nghi.xlsx');}
-function exportExcel(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new(), data=dashboardData(), t=metrics(data);addSheet(w,'09_DU_LIEU_WEB',[fields.map(x=>x[1]),...publicRecords.map(r=>fields.map(([k])=>r[k]||''))]);addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN'],['Dữ liệu nội bộ'],[],intakeHeaders,...intakeRows()]);addSheet(w,'06_DASHBOARD',[['Chỉ tiêu','Số lượng'],['Tổng mã',t.total],['Kiến nghị thực tế',t.actual],['Đã phản hồi',t.replied],['Chưa phản hồi',t.pending],['Hoàn thành theo dõi',t.done],['Cần giám sát',t.follow],['Không thuộc đối tượng',t.excluded]]);addSheet(w,'THEO_DOI_TONG_HOP',[['Mã','Lĩnh vực','Địa bàn','Đợt / nguồn','Đơn vị tham mưu','Kết quả','Ngày phản hồi','Tiếp tục theo dõi','Cảnh báo'],...data.map(r=>[r.code,r.field,r.area,r.meeting,r.agency,r.status,r.date,r.follow,r.progress])]);for(const [key,name] of [['field','THEO_LINH_VUC'],['agency','THEO_DON_VI'],['meeting','THEO_DOT_TXCT'],['area','THEO_DIA_BAN']]){const actual=data.filter(r=>r.status!=='Không thuộc đối tượng kiến nghị');addSheet(w,name,[['Nhóm','Tổng','Đã phản hồi','Chưa phản hồi','Hoàn thành theo dõi','Cần giám sát'],...grouped(actual,key).map(([k])=>{const v=metrics(actual.filter(r=>(r[key]||'Chưa phân loại')===k));return [k,v.actual,v.replied,v.pending,v.done,v.follow];})]);}XLSX.writeFile(w,'Tong_hop_kien_nghi_HDND.xlsx');}
+function exportExcel(){if(!requireAdmin())return;if(typeof XLSX==='undefined')return alert('Chưa tải được thư viện Excel');const w=XLSX.utils.book_new(), data=dashboardData(), t=metrics(data);addSheet(w,'09_DU_LIEU_WEB',[fields.map(x=>x[1]),...publicRecords.map(r=>fields.map(([k])=>r[k]||''))]);addSheet(w,'01_TIEP_NHAN',[['01. TIẾP NHẬN KIẾN NGHỊ TRỰC TUYẾN'],['Dữ liệu nội bộ'],[],intakeHeaders,...intakeRows()]);addSheet(w,'06_DASHBOARD',[['Chỉ tiêu','Số lượng'],['Tổng mã',t.total],['Kiến nghị thực tế',t.actual],['Đã phản hồi',t.replied],['Chưa phản hồi',t.pending],['Hoàn thành theo dõi',t.done],['Cần giám sát',t.follow],['Không thuộc đối tượng',t.excluded]]);addSheet(w,'THEO_DOI_TONG_HOP',[['Mã','Lĩnh vực','Địa bàn','Đợt / nguồn','Đơn vị tham mưu','Kết quả','Ngày phản hồi','Tiếp tục theo dõi','Cảnh báo'],...data.map(r=>[r.code,r.field,r.area,r.meeting,r.agency,r.status,excelDate(r.date),r.follow,r.progress])]);for(const [key,name] of [['field','THEO_LINH_VUC'],['agency','THEO_DON_VI'],['meeting','THEO_DOT_TXCT'],['area','THEO_DIA_BAN']]){const actual=data.filter(r=>r.status!=='Không thuộc đối tượng kiến nghị');addSheet(w,name,[['Nhóm','Tổng','Đã phản hồi','Chưa phản hồi','Hoàn thành theo dõi','Cần giám sát'],...grouped(actual,key).map(([k])=>{const v=metrics(actual.filter(r=>(r[key]||'Chưa phân loại')===k));return [k,v.actual,v.replied,v.pending,v.done,v.follow];})]);}XLSX.writeFile(w,'Tong_hop_kien_nghi_HDND.xlsx');}
 
 
 /* Đồng bộ theo mã, lưu phiên bản và đối chiếu ba chiều. */
@@ -3285,10 +3215,10 @@ async function importExcel(){if(!requireAdmin()||!workbook)return;try{const plan
 function renderSync(){if(!isAdmin()||!$('syncTable'))return;const q=normalize($('syncSearch').value);const rows=dashboardData().filter(r=>normalize([r.code,r.content,r.status].join(' ')).includes(q));$('syncTable').innerHTML='<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Kết quả</th><th>Đơn vị tham mưu</th><th>Đồng bộ</th><th>Thao tác</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.status)}</td><td>${esc(r.agency)}</td><td>${syncState()[syncCode(r.code)]?.dirty?'Chờ về Excel':'Đã ghi nhận'}</td><td><button class="btn btn-light" onclick="editSync(this.dataset.code)" data-code="${esc(r.code)}">Cập nhật</button> <button class="btn btn-light" onclick="showSyncHistory(this.dataset.code)" data-code="${esc(r.code)}">Lịch sử</button></td></tr>`).join('')+'</tbody></table></div>';}
 function openProcess(id,source='inbox'){oldOpenProcess(id,source);if(selectedPetition)$('syncFollow').value=selectedPetition.follow==='Không'?'Không':'Có';}
 function editSync(code){if(!requireAdmin())return;const r=dashboardData().find(x=>syncCode(x.code)===syncCode(code));if(!r)return;const p=publicRecords.find(x=>syncCode(x.code)===syncCode(code));selectedPetition={...r,id:p?.id||r.id||syncCode(code)};selectedSource='sync';$('privateDetail').textContent=r.code+' — '+(r.content||'');for(const [id,v] of Object.entries({processTitle:p?.title||'',processContent:p?.content||'',processField:r.field,processArea:r.area,processAgency:r.agency,processAnswer:r.answer,processDocument:r.document,processDate:r.date,syncFollow:r.follow==='Không'?'Không':'Có'}))$(id).value=v||'';if(!Array.from($('processStatus').options).some(o=>o.value===r.status))$('processStatus').add(new Option(r.status,r.status));$('processStatus').value=r.status;$('processPublic').checked=false;$('processMessage').innerHTML='';openModal('processModal');}
-async function saveProcess(event){event.preventDefault();if(!requireAdmin()||!selectedPetition)return;const r=selectedPetition,k=syncCode(r.code),prev=syncAll()[k];const current={...(prev?.current||r),code:k,field:val('processField'),area:val('processArea'),agency:val('processAgency'),status:val('processStatus'),answer:val('processAnswer'),document:val('processDocument'),date:val('processDate'),follow:val('syncFollow')};const approve=$('processPublic').checked;if(approve&&(!val('processTitle')||!val('processContent')||!confirm('Xác nhận đã rà soát thông tin cá nhân và duyệt công khai?')))return;try{await syncCommit({[k]:syncVersion(prev,current,prev?.base||null,'Website',true)});if(selectedSource==='inbox'){if(CONFIG.online){const batch=db.batch();batch.update(db.collection("petitions").doc(r.id),{status:current.status,follow:current.follow,public:approve});batch.update(db.collection("tracking").doc(r.id),{status:current.status});await batch.commit();}else{inbox=loadLocal(LOCAL_INBOX).map(x=>x.id===r.id?{...x,status:current.status,follow:current.follow,public:approve}:x);saveLocal(LOCAL_INBOX,inbox);}}const old=publicRecords.find(x=>syncCode(x.code)===k);if(approve){const p={id:old?.id||r.id||k,code:k,year:r.year||String(new Date().getFullYear()),meeting:current.meeting||'Kiến nghị trực tuyến',title:val('processTitle'),content:val('processContent'),field:current.field,area:current.area,agency:current.agency,status:current.status,answer:current.answer,document:current.document,date:current.date,follow:current.follow,source:r.source||'Website',updatedAt:now()};if(CONFIG.online)await db.collection('publicPetitions').doc(p.id).set(p);else{publicRecords=loadLocal(LOCAL_PUBLIC).filter(x=>syncCode(x.code)!==k);publicRecords.push(p);saveLocal(LOCAL_PUBLIC,publicRecords);}}message('processMessage','Đã lưu nội bộ; '+(approve?'đã cập nhật công khai.':'bản công khai cũ được giữ nguyên.'));refreshAll();}catch(e){message('processMessage',e.message,'error');}}
+async function saveProcess(event){event.preventDefault();if(!requireAdmin()||!selectedPetition)return;const r=selectedPetition,k=syncCode(r.code),prev=syncAll()[k];const current={...(prev?.current||r),code:k,field:val('processField'),area:val('processArea'),agency:val('processAgency'),status:val('processStatus'),answer:val('processAnswer'),document:val('processDocument'),date:val('processDate'),follow:val('syncFollow')};if(['Đã tiếp nhận','Chưa có phản hồi'].includes(current.status)&&(current.date||current.answer||current.document)){message('processMessage','Đã có thông tin phản hồi: vui lòng chọn kết quả xử lý phù hợp.','error');return;}const approve=$('processPublic').checked;if(approve&&(!val('processTitle')||!val('processContent')||!confirm('Xác nhận đã rà soát thông tin cá nhân và duyệt công khai?')))return;try{await syncCommit({[k]:syncVersion(prev,current,prev?.base||null,'Website',true)});if(selectedSource==='inbox'){if(CONFIG.online){const batch=db.batch();batch.update(db.collection("petitions").doc(r.id),{status:current.status,follow:current.follow,public:approve||publicRecords.some(x=>syncCode(x.code)===k)});batch.update(db.collection("tracking").doc(r.id),{status:current.status});await batch.commit();}else{inbox=loadLocal(LOCAL_INBOX).map(x=>x.id===r.id?{...x,status:current.status,follow:current.follow,public:approve||publicRecords.some(p=>syncCode(p.code)===k)}:x);saveLocal(LOCAL_INBOX,inbox);}}const old=publicRecords.find(x=>syncCode(x.code)===k);if(approve){const p={id:old?.id||r.id||k,code:k,year:r.year||String(new Date().getFullYear()),meeting:current.meeting||'Kiến nghị trực tuyến',title:val('processTitle'),content:val('processContent'),field:current.field,area:current.area,agency:current.agency,status:current.status,answer:current.answer,document:current.document,date:current.date,follow:current.follow,source:r.source||'Website',updatedAt:now()};if(CONFIG.online)await db.collection('publicPetitions').doc(p.id).set(p);else{publicRecords=loadLocal(LOCAL_PUBLIC).filter(x=>syncCode(x.code)!==k);publicRecords.push(p);saveLocal(LOCAL_PUBLIC,publicRecords);}}message('processMessage','Đã lưu nội bộ; '+(approve?'đã cập nhật công khai.':'bản công khai cũ được giữ nguyên.'));refreshAll();}catch(e){message('processMessage',e.message,'error');}}
 function showSyncHistory(code){if(!requireAdmin())return;const h=syncState()[syncCode(code)]?.history||[];alert(h.map(x=>`Phiên bản ${x.version} | ${x.at} | ${x.origin}\n${x.before?.status||''} → ${x.after.status}\n${x.after.document||''}\n${x.after.answer||''}`).join('\n\n')||'Chưa có lịch sử cập nhật.');}
-function exportChanges(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'28_DONG_BO_WEB',[['Mã','Phiên bản','Trạng thái','Đơn vị tham mưu','Ngày phản hồi','Văn bản','Nội dung phản hồi','Tiếp tục theo dõi'],...Object.entries(syncState()).filter(([k,v])=>v.dirty).map(([k,v])=>[k,v.version,v.current.status,v.current.agency,v.current.date,v.current.document,v.current.answer,v.current.follow])]);XLSX.writeFile(w,'Cap_nhat_ve_Excel.xlsx');}
-function exportHistory(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'27_LICH_SU_GIAI_QUYET',[['Mã','Phiên bản','Thời điểm','Nguồn','Trước','Sau'],...Object.entries(syncState()).flatMap(([k,v])=>v.history.map(h=>[k,h.version,h.at,h.origin,JSON.stringify(h.before),JSON.stringify(h.after)]))]);XLSX.writeFile(w,'Lich_su_giai_quyet.xlsx');}
+function exportChanges(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'28_DONG_BO_WEB',[['Mã','Phiên bản','Trạng thái','Đơn vị tham mưu','Ngày phản hồi','Văn bản','Nội dung phản hồi','Tiếp tục theo dõi'],...Object.entries(syncState()).filter(([k,v])=>v.dirty).map(([k,v])=>[k,v.version,v.current.status,v.current.agency,excelDate(v.current.date),v.current.document,v.current.answer,v.current.follow])]);XLSX.writeFile(w,'Cap_nhat_ve_Excel.xlsx');}
+function exportHistory(){if(!requireAdmin()||typeof XLSX==='undefined')return;const w=XLSX.utils.book_new();addSheet(w,'27_LICH_SU_GIAI_QUYET',[['Mã','Phiên bản','Thời điểm','Nguồn','Kết quả trước','Kết quả sau','Đơn vị tham mưu','Số hiệu văn bản','Ngày phản hồi','Nội dung phản hồi trước','Nội dung phản hồi sau','Tiếp tục theo dõi'],...Object.entries(syncState()).flatMap(([k,v])=>(v.history||[]).map(h=>[k,h.version,h.at,h.origin,h.before?.status||'',h.after?.status||'',h.after?.agency||'',h.after?.document||'',excelDate(h.after?.date),h.before?.answer||'',h.after?.answer||'',h.after?.follow||'']))]);XLSX.writeFile(w,'Lich_su_giai_quyet.xlsx');}
 function backupSync(){if(!requireAdmin())return;const url=URL.createObjectURL(new Blob([JSON.stringify({sync:syncState(),public:publicRecords,inbox:CONFIG.online?inbox:loadLocal(LOCAL_INBOX)},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='HDND_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
 initSystem().catch(e=>message("systemNotice","Không khởi tạo được: "+e.message,"error"));
