@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123b63">
 
-<title>Hội đồng nhân dân Phường 1 Bảo Lộc - Hệ thống kiến nghị cử tri</title>
+<title>Cổng thông tin kiến nghị cử tri | HĐND Phường 1 Bảo Lộc</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -722,6 +722,15 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 @media print {.public-table-wrap > table.public-table,#summaryTable .summary-wrap > table.summary-table {min-width:0;}}
 
 #adminStats .admin-filter-card{font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}#adminStats .admin-filter-card[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px}#adminStats .admin-filter-card:focus-visible{outline:3px solid #123b63;outline-offset:4px}#adminInboxScope{font-size:13px;color:#475569;margin:8px 0 12px}
+
+/* Nhận diện mô hình: chỉ áp dụng cho khối giới thiệu */
+.model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.model-grid article{padding:18px;border:1px solid #dbe8ef;border-radius:14px;background:#f5faff;border-top:3px solid #2563eb;min-width:0}
+.model-grid article:nth-child(2){background:#f0f9ff;border-top-color:#0891b2}
+.model-grid article:nth-child(3){background:#f0fdf4;border-top-color:#059669}
+.model-grid i{font-size:24px;color:#17658a}.model-grid h4{margin:10px 0 6px;color:#164b70;font-size:16px}.model-grid p{margin:0;line-height:1.65}
+.model-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.model-flow span{flex:1 1 110px;text-align:center;background:#e5f1f7;color:#17486b;border-radius:8px;padding:9px;font-weight:600}
+@media(max-width:760px){.model-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -745,7 +754,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
             </div>
             <div>
                 <h1>HỘI ĐỒNG NHÂN DÂN<br>PHƯỜNG 1 BẢO LỘC</h1>
-                <p>Hệ thống tiếp nhận, theo dõi và giải quyết kiến nghị cử tri</p>
+                <p>Cổng thông tin hỗ trợ tiếp nhận, theo dõi, đôn đốc, công khai và giám sát việc giải quyết kiến nghị cử tri</p>
             </div>
         </div>
         <button class="account-button" onclick="accountAction()">
@@ -790,8 +799,8 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
         <h2>Nghe cử tri nói –<br>Hiểu cử tri cần –<br>Đồng hành cùng Nhân dân</h2>
         <p>
             Tăng cường mối liên hệ giữa Hội đồng nhân dân với cử tri;
-            nâng cao hiệu quả tiếp nhận, theo dõi, giám sát việc
-            giải quyết và trả lời kiến nghị của Nhân dân.
+            nâng cao hiệu quả tiếp nhận, theo dõi, đôn đốc, công khai và giám sát
+            việc giải quyết kiến nghị cử tri.
         </p>
 
         <div class="search">
@@ -811,6 +820,16 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
         </div>
     </div>
 
+    <div class="panel model-overview">
+        <h3>Ba trụ cột của mô hình</h3>
+        <div class="model-grid">
+            <article><i class="fa-solid fa-comments" aria-hidden="true"></i><h4>Nghe cử tri nói</h4><p>Tiếp nhận ý kiến, kiến nghị trực tiếp và trực tuyến; tạo điều kiện để cử tri phản ánh tâm tư, nguyện vọng.</p></article>
+            <article><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><h4>Hiểu cử tri cần</h4><p>Phân loại, chuẩn hóa và phân tích dữ liệu theo địa bàn, lĩnh vực, thẩm quyền để nhận diện vấn đề cử tri quan tâm.</p></article>
+            <article><i class="fa-solid fa-handshake" aria-hidden="true"></i><h4>Đồng hành cùng Nhân dân</h4><p>Theo dõi, đôn đốc, công khai kết quả và giám sát việc giải quyết kiến nghị của cơ quan có thẩm quyền.</p></article>
+        </div>
+        <div class="model-flow" aria-label="Năm nội dung nghiệp vụ"><span>Tiếp nhận</span><span>Theo dõi</span><span>Đôn đốc</span><span>Công khai</span><span>Giám sát</span></div>
+    </div>
+
     <div class="panel" style="background:linear-gradient(120deg,#eff6ff,#ecfdf5);border-left:4px solid #0891b2"><h3>Kết quả theo dõi, giám sát kiến nghị cử tri</h3><p>Thống kê trong phạm vi dữ liệu đã duyệt công khai. Hoàn thành theo dõi không đồng nghĩa với đã thực hiện xong.</p></div><div class="stats" id="homeStats"></div>
 
     <div class="panel">
@@ -824,7 +843,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
     <div class="grid2">
         <div class="panel">
             <h3><i class="fa-solid fa-paper-plane"></i> Gửi kiến nghị</h3>
-            <p>Gửi nội dung kiến nghị, phản ánh và tài liệu liên quan đến Hội đồng nhân dân Phường 1 Bảo Lộc.</p>
+            <p>Gửi nội dung kiến nghị, phản ánh đến Hội đồng nhân dân Phường 1 Bảo Lộc; lưu mã tiếp nhận để theo dõi.</p>
             <button class="btn btn-green" onclick="showPage('submit')">Gửi ngay</button>
         </div>
         <div class="panel">
@@ -1003,8 +1022,8 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 
     <div class="hero">
         <div class="eyebrow">BÁO CÁO THỐNG KÊ</div>
-        <h2>Dashboard kiến nghị cử tri</h2>
-        <p><span id="dashScope"></span></p>
+        <h2>Dashboard theo dõi, giám sát kiến nghị cử tri</h2>
+        <p>Tổng hợp kết quả, nhận diện nhóm kiến nghị cần tiếp tục theo dõi, đôn đốc và giám sát.</p><p><span id="dashScope"></span></p>
         <button class="btn btn-light" onclick="window.print()">
             <i class="fa-solid fa-print"></i> In báo cáo
         </button>
@@ -1043,7 +1062,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 
 <section id="guide" class="page">
     <div class="hero"><div class="eyebrow">CỔNG THÔNG TIN KIẾN NGHỊ CỬ TRI</div><h2>Hướng dẫn sử dụng hệ thống</h2><p>Nghe cử tri nói – Hiểu cử tri cần – Đồng hành cùng Nhân dân</p></div>
-    <div class="panel"><h3>1. Giới thiệu và quy trình quản lý</h3><p>Hệ thống hỗ trợ HĐND Phường 1 Bảo Lộc tiếp nhận, quản lý, theo dõi, công khai và giám sát việc giải quyết kiến nghị cử tri; liên thông sổ Excel, Website và Dashboard.</p><p><strong>Quy trình nghiệp vụ:</strong> Tiếp nhận → Kiểm tra, phân loại → Chuyển cơ quan có thẩm quyền → Theo dõi, đôn đốc → Cập nhật kết quả → Đối chiếu, duyệt công khai → Tổng hợp, giám sát.</p><p>Việc chuyển văn bản, đôn đốc và giải quyết thuộc trách nhiệm của cơ quan, cán bộ được phân công; Website hỗ trợ quản lý, không thay thế văn bản chính thức.</p></div>
+    <div class="panel"><h3>1. Giới thiệu mô hình và quy trình nghiệp vụ</h3><p>Mô hình “Nghe cử tri nói – Hiểu cử tri cần – Đồng hành cùng Nhân dân” hỗ trợ HĐND Phường 1 Bảo Lộc, tỉnh Lâm Đồng chuyển đổi số trong công tác tiếp nhận, theo dõi, đôn đốc, công khai và giám sát việc giải quyết kiến nghị cử tri; liên thông sổ Excel, Website và Dashboard.</p><p><strong>Quy trình nghiệp vụ:</strong> Tiếp nhận → Kiểm tra, phân loại → Chuyển cơ quan có thẩm quyền → Theo dõi, đôn đốc → Cập nhật kết quả → Đối chiếu, duyệt công khai → Tổng hợp, giám sát.</p><p>HĐND theo dõi, đôn đốc và giám sát; cơ quan có thẩm quyền chịu trách nhiệm giải quyết, trả lời. Cán bộ ghi nhận thời hạn, văn bản đôn đốc và kết quả trong sổ nghiệp vụ. Website hỗ trợ công tác này, không tự ban hành văn bản hoặc thay thế quy trình công vụ.</p></div>
     <div class="panel"><h3>2. Dành cho cử tri và Nhân dân</h3><ol class="guide-steps"><li>Chọn Gửi kiến nghị cử tri. Không cần đăng nhập tài khoản quản trị.</li><li>Nhập họ tên, số điện thoại, địa chỉ liên hệ đầy đủ; email không bắt buộc. Chọn địa bàn phát sinh và lĩnh vực; nhập tiêu đề, nội dung cụ thể.</li><li>Đọc và xác nhận nội dung đồng ý cung cấp thông tin, sau đó gửi kiến nghị. Chờ thông báo tiếp nhận và lưu mã hồ sơ. Mã trực tuyến mới có dạng KN-YYYY-TT-NNNN.</li><li>Sử dụng chức năng theo dõi với mã đã nhận trên cùng trình duyệt hoặc tài khoản đã gửi. Không xóa dữ liệu trình duyệt nếu còn cần theo dõi hồ sơ riêng.</li><li>Chọn Tra cứu kiến nghị để tìm nội dung đã công khai theo mã, từ khóa, địa bàn, lĩnh vực hoặc trạng thái; chọn Xem để đọc chi tiết.</li></ol><div class="guide-note">Email tự động và tệp đính kèm chưa được triển khai. Việc không cung cấp email không làm mất quyền gửi kiến nghị. Mã tiếp nhận không đồng nghĩa với việc kiến nghị đã được giải quyết.</div></div>
     <div class="panel"><h3>3. Dành cho quản trị viên</h3><ol class="guide-steps"><li>Đăng nhập bằng tài khoản quản trị được cấp tại góc trên bên phải.</li><li>Kiểm tra hộp thư tiếp nhận kiến nghị trực tuyến. Bốn ô thống kê cho phép lọc hồ sơ: Tổng kiến nghị trực tuyến, Chưa xử lý, Đang theo dõi, xử lý và Hoàn thành xử lý. Hồ sơ có kết quả kết thúc nhưng còn yêu cầu theo dõi vẫn thuộc nhóm đang xử lý; hồ sơ không thuộc đối tượng kiến nghị được tính là đã kết thúc xử lý. Hồ sơ cũ thiếu thông tin theo dõi được phân nhóm theo trạng thái kết quả. Xuất Excel bao gồm toàn bộ hộp thư. Rà soát nội dung, thông tin liên hệ, địa bàn, lĩnh vực và thẩm quyền; giữ nguyên mã khi đưa vào sổ Excel.</li><li>Thực hiện chuyển xử lý theo quy trình công vụ; ghi nhận văn bản chuyển, cơ quan chủ trì, đơn vị tham mưu, thời hạn và các lần đôn đốc trong sổ quản lý.</li><li>Trong Hồ sơ quản lý và lịch sử hoặc hộp thư tiếp nhận, cập nhật kết quả, đơn vị tham mưu, số hiệu văn bản, ngày phản hồi và nội dung trả lời; xác định còn cần tiếp tục theo dõi hay không.</li><li>Đối chiếu với văn bản và tài liệu thực tế trước khi xác nhận kết quả. Chỉ chọn công khai sau khi đã rà soát nội dung; dùng chức năng Gỡ khi cần thu hồi bản công khai.</li></ol></div>
     <div class="panel"><h3>4. Đồng bộ Excel và Website</h3><ol class="guide-steps"><li>Sử dụng sổ Excel liên thông; cập nhật các sheet tiếp nhận, chuyển xử lý, theo dõi, kiểm tra kết quả và công khai. Kiểm tra công thức và dữ liệu trước khi lưu.</li><li>Trong Trung tâm đồng bộ Excel, chọn tệp .xlsx. Sheet 09_DU_LIEU_WEB chứa dữ liệu đã duyệt công khai; các sheet nghiệp vụ 01–05 phục vụ thống kê quản trị.</li><li>Chọn Đồng bộ tăng dần, kiểm tra số hồ sơ thêm mới, cập nhật, không đổi và xung đột trước khi xác nhận. Mã vắng mặt không bị tự động xóa; xử lý xung đột trước khi đồng bộ lại.</li><li>Dùng Xuất Excel kiến nghị trực tuyến để bổ sung vào sổ chính thức; dùng Xuất thay đổi về Excel để đối chiếu và cập nhật các thay đổi phát sinh trên Website. Không tạo mã mới cho hồ sơ đã có mã.</li><li>Dùng Xuất Excel tổng hợp, Xuất lịch sử hoặc Tải mẫu Excel theo nhu cầu nghiệp vụ.</li></ol><div class="guide-note">Không tải sổ nội bộ hoặc bản sao lưu chứa thông tin cá nhân lên kho mã nguồn công khai. Nếu đồng bộ báo lỗi, kiểm tra dữ liệu đã lưu trước khi thực hiện lại.</div></div>
@@ -1056,9 +1075,9 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 <section id="admin" class="page">
 
     <div class="hero">
-        <div class="eyebrow">ADMINISTRATION</div>
+        <div class="eyebrow">QUẢN TRỊ NGHIỆP VỤ</div>
         <h2>Quản trị hệ thống kiến nghị cử tri</h2>
-        <p>Tiếp nhận, phân loại, theo dõi và cập nhật kết quả giải quyết.</p>
+        <p>Tiếp nhận, phân loại, theo dõi, đôn đốc, cập nhật kết quả, duyệt công khai và phục vụ giám sát việc giải quyết kiến nghị cử tri.</p>
         <span class="badge done" id="adminMode"></span>
     </div>
 
@@ -1130,14 +1149,14 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 
 <footer class="footer">
     <strong>HỘI ĐỒNG NHÂN DÂN PHƯỜNG 1 BẢO LỘC</strong>
-    <p>Hệ thống tiếp nhận, theo dõi và giải quyết kiến nghị cử tri</p>
+    <p>Cổng thông tin hỗ trợ tiếp nhận, theo dõi, đôn đốc, công khai và giám sát việc giải quyết kiến nghị cử tri</p>
     <p>
         Email công vụ:
         <a href="mailto:hdndp1baoloc@lamdong.gov.vn">
             hdndp1baoloc@lamdong.gov.vn
         </a>
     </p>
-    <p>Đoàn kết – Kỷ cương – Dân chủ – Sáng tạo – Phát triển</p>
+    <p>Nghe cử tri nói – Hiểu cử tri cần – Đồng hành cùng Nhân dân</p>
 </footer>
 
 <!-- CỬA SỔ ĐĂNG NHẬP -->
