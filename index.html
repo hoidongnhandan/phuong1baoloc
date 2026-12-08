@@ -703,6 +703,25 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 #guide .guide-steps li{margin:6px 0}
 #guide .guide-note{background:#eef6fb;border-left:3px solid #17668a;padding:12px 15px;border-radius:8px;margin-top:12px}
 @media print{#summaryTable .summary-table,.public-table{min-width:0}#summaryTable .summary-table th,#summaryTable .summary-table td{padding:6px;font-size:10px;height:auto}}
+
+/* V1.0 - Cố định lưới cột, không phụ thuộc độ dài dữ liệu. */
+.public-table-wrap, #summaryTable .summary-wrap {width:100%;box-sizing:border-box;overflow-x:auto;}
+.public-table-wrap > table.public-table {width:100%;min-width:1100px;table-layout:fixed !important;}
+#summaryTable .summary-wrap > table.summary-table {width:100%;min-width:900px;table-layout:fixed !important;}
+.public-table-wrap > table.public-table :is(th,td), #summaryTable table.summary-table :is(th,td) {box-sizing:border-box;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;}
+.public-table-wrap > table.public-table :is(th,td):nth-child(1), .public-table-wrap > table.public-table :is(th,td):nth-child(2), .public-table-wrap > table.public-table :is(th,td):nth-child(4), .public-table-wrap > table.public-table :is(th,td):nth-child(5) {width:10%;}
+.public-table-wrap > table.public-table :is(th,td):nth-child(3) {width:55%;}
+.public-table-wrap > table.public-table :is(th,td):nth-child(6) {width:5%;padding-inline:4px;text-align:center;}
+.public-table-wrap .petition-actions .btn {min-width:0;white-space:normal;padding:7px 4px;max-width:100%;}
+.public-table-wrap .petition-status .badge {box-sizing:border-box;max-width:100%;overflow-wrap:normal;}
+#summaryTable table.summary-table :is(th,td):nth-child(1) {width:30%;text-align:left;}
+#summaryTable table.summary-table :is(th,td):nth-child(2) {width:10%;}
+#summaryTable table.summary-table :is(th,td):nth-child(n+3) {width:15%;}
+#summaryTable table.summary-table :is(th,td):nth-child(n+2) {text-align:center;}
+#summaryTable .summary-group {width:100%;box-sizing:border-box;}
+@media print {.public-table-wrap > table.public-table,#summaryTable .summary-wrap > table.summary-table {min-width:0;}}
+
+#adminStats .admin-filter-card{font:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}#adminStats .admin-filter-card[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px}#adminStats .admin-filter-card:focus-visible{outline:3px solid #123b63;outline-offset:4px}#adminInboxScope{font-size:13px;color:#475569;margin:8px 0 12px}
 </style>
 </head>
 
@@ -1026,7 +1045,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
     <div class="hero"><div class="eyebrow">CỔNG THÔNG TIN KIẾN NGHỊ CỬ TRI</div><h2>Hướng dẫn sử dụng hệ thống</h2><p>Nghe cử tri nói – Hiểu cử tri cần – Đồng hành cùng Nhân dân</p></div>
     <div class="panel"><h3>1. Giới thiệu và quy trình quản lý</h3><p>Hệ thống hỗ trợ HĐND Phường 1 Bảo Lộc tiếp nhận, quản lý, theo dõi, công khai và giám sát việc giải quyết kiến nghị cử tri; liên thông sổ Excel, Website và Dashboard.</p><p><strong>Quy trình nghiệp vụ:</strong> Tiếp nhận → Kiểm tra, phân loại → Chuyển cơ quan có thẩm quyền → Theo dõi, đôn đốc → Cập nhật kết quả → Đối chiếu, duyệt công khai → Tổng hợp, giám sát.</p><p>Việc chuyển văn bản, đôn đốc và giải quyết thuộc trách nhiệm của cơ quan, cán bộ được phân công; Website hỗ trợ quản lý, không thay thế văn bản chính thức.</p></div>
     <div class="panel"><h3>2. Dành cho cử tri và Nhân dân</h3><ol class="guide-steps"><li>Chọn Gửi kiến nghị cử tri. Không cần đăng nhập tài khoản quản trị.</li><li>Nhập họ tên, số điện thoại, địa chỉ liên hệ đầy đủ; email không bắt buộc. Chọn địa bàn phát sinh và lĩnh vực; nhập tiêu đề, nội dung cụ thể.</li><li>Đọc và xác nhận nội dung đồng ý cung cấp thông tin, sau đó gửi kiến nghị. Chờ thông báo tiếp nhận và lưu mã hồ sơ. Mã trực tuyến mới có dạng KN-YYYY-TT-NNNN.</li><li>Sử dụng chức năng theo dõi với mã đã nhận trên cùng trình duyệt hoặc tài khoản đã gửi. Không xóa dữ liệu trình duyệt nếu còn cần theo dõi hồ sơ riêng.</li><li>Chọn Tra cứu kiến nghị để tìm nội dung đã công khai theo mã, từ khóa, địa bàn, lĩnh vực hoặc trạng thái; chọn Xem để đọc chi tiết.</li></ol><div class="guide-note">Email tự động và tệp đính kèm chưa được triển khai. Việc không cung cấp email không làm mất quyền gửi kiến nghị. Mã tiếp nhận không đồng nghĩa với việc kiến nghị đã được giải quyết.</div></div>
-    <div class="panel"><h3>3. Dành cho quản trị viên</h3><ol class="guide-steps"><li>Đăng nhập bằng tài khoản quản trị được cấp tại góc trên bên phải.</li><li>Kiểm tra hộp thư tiếp nhận kiến nghị trực tuyến; rà soát nội dung, thông tin liên hệ, địa bàn, lĩnh vực và thẩm quyền; giữ nguyên mã khi đưa vào sổ Excel.</li><li>Thực hiện chuyển xử lý theo quy trình công vụ; ghi nhận văn bản chuyển, cơ quan chủ trì, đơn vị tham mưu, thời hạn và các lần đôn đốc trong sổ quản lý.</li><li>Trong Hồ sơ quản lý và lịch sử hoặc hộp thư tiếp nhận, cập nhật kết quả, đơn vị tham mưu, số hiệu văn bản, ngày phản hồi và nội dung trả lời; xác định còn cần tiếp tục theo dõi hay không.</li><li>Đối chiếu với văn bản và tài liệu thực tế trước khi xác nhận kết quả. Chỉ chọn công khai sau khi đã rà soát nội dung; dùng chức năng Gỡ khi cần thu hồi bản công khai.</li></ol></div>
+    <div class="panel"><h3>3. Dành cho quản trị viên</h3><ol class="guide-steps"><li>Đăng nhập bằng tài khoản quản trị được cấp tại góc trên bên phải.</li><li>Kiểm tra hộp thư tiếp nhận kiến nghị trực tuyến. Bốn ô thống kê cho phép lọc hồ sơ: Tổng kiến nghị trực tuyến, Chưa xử lý, Đang theo dõi, xử lý và Hoàn thành xử lý. Hồ sơ có kết quả kết thúc nhưng còn yêu cầu theo dõi vẫn thuộc nhóm đang xử lý; hồ sơ không thuộc đối tượng kiến nghị được tính là đã kết thúc xử lý. Hồ sơ cũ thiếu thông tin theo dõi được phân nhóm theo trạng thái kết quả. Xuất Excel bao gồm toàn bộ hộp thư. Rà soát nội dung, thông tin liên hệ, địa bàn, lĩnh vực và thẩm quyền; giữ nguyên mã khi đưa vào sổ Excel.</li><li>Thực hiện chuyển xử lý theo quy trình công vụ; ghi nhận văn bản chuyển, cơ quan chủ trì, đơn vị tham mưu, thời hạn và các lần đôn đốc trong sổ quản lý.</li><li>Trong Hồ sơ quản lý và lịch sử hoặc hộp thư tiếp nhận, cập nhật kết quả, đơn vị tham mưu, số hiệu văn bản, ngày phản hồi và nội dung trả lời; xác định còn cần tiếp tục theo dõi hay không.</li><li>Đối chiếu với văn bản và tài liệu thực tế trước khi xác nhận kết quả. Chỉ chọn công khai sau khi đã rà soát nội dung; dùng chức năng Gỡ khi cần thu hồi bản công khai.</li></ol></div>
     <div class="panel"><h3>4. Đồng bộ Excel và Website</h3><ol class="guide-steps"><li>Sử dụng sổ Excel liên thông; cập nhật các sheet tiếp nhận, chuyển xử lý, theo dõi, kiểm tra kết quả và công khai. Kiểm tra công thức và dữ liệu trước khi lưu.</li><li>Trong Trung tâm đồng bộ Excel, chọn tệp .xlsx. Sheet 09_DU_LIEU_WEB chứa dữ liệu đã duyệt công khai; các sheet nghiệp vụ 01–05 phục vụ thống kê quản trị.</li><li>Chọn Đồng bộ tăng dần, kiểm tra số hồ sơ thêm mới, cập nhật, không đổi và xung đột trước khi xác nhận. Mã vắng mặt không bị tự động xóa; xử lý xung đột trước khi đồng bộ lại.</li><li>Dùng Xuất Excel kiến nghị trực tuyến để bổ sung vào sổ chính thức; dùng Xuất thay đổi về Excel để đối chiếu và cập nhật các thay đổi phát sinh trên Website. Không tạo mã mới cho hồ sơ đã có mã.</li><li>Dùng Xuất Excel tổng hợp, Xuất lịch sử hoặc Tải mẫu Excel theo nhu cầu nghiệp vụ.</li></ol><div class="guide-note">Không tải sổ nội bộ hoặc bản sao lưu chứa thông tin cá nhân lên kho mã nguồn công khai. Nếu đồng bộ báo lỗi, kiểm tra dữ liệu đã lưu trước khi thực hiện lại.</div></div>
     <div class="panel"><h3>5. Sử dụng Dashboard</h3><p>Chọn bộ lọc năm, địa bàn, lĩnh vực, đợt tiếp xúc/nguồn, đơn vị tham mưu và kết quả. Dashboard công khai chỉ thống kê dữ liệu đã công khai; quản trị viên được xem dữ liệu quản lý theo mã.</p><ul class="guide-steps"><li><strong>Kiến nghị thực tế:</strong> tổng mã trừ hồ sơ được phân loại không thuộc đối tượng kiến nghị.</li><li><strong>Đã phản hồi / Chưa phản hồi:</strong> phân biệt theo dữ liệu ngày phản hồi đã ghi nhận.</li><li><strong>Đã giải quyết xong:</strong> gồm đã thực hiện xong và đã giải quyết dứt điểm.</li><li><strong>Hoàn thành theo dõi:</strong> hồ sơ xác định không còn phải theo dõi; với dữ liệu thiếu trường theo dõi, hệ thống sử dụng nhóm trạng thái kết quả để thống kê. Không đồng nghĩa với đã thực hiện xong.</li><li><strong>Cần giám sát:</strong> kiến nghị thực tế chưa thuộc nhóm hoàn thành theo dõi.</li><li><strong>Tỷ lệ phản hồi và kết thúc theo dõi:</strong> tính trên số kiến nghị thực tế trong phạm vi lọc.</li></ul><p>Các bảng theo lĩnh vực, đơn vị tham mưu, đợt tiếp xúc/nguồn và địa bàn dùng chung cấu trúc; số liệu thay đổi theo bộ lọc.</p></div>
     <div class="panel"><h3>6. Công khai, bảo mật và sao lưu</h3><p>Không công khai họ tên, số điện thoại, email, địa chỉ liên hệ hoặc thông tin cá nhân trong nội dung, tiêu đề và văn bản trả lời. Kiểm tra từng hồ sơ trước khi duyệt. Chỉ cán bộ được phân quyền thực hiện cập nhật.</p><p>Định kỳ sử dụng chức năng Sao lưu để tải bản JSON gồm dữ liệu đồng bộ, dữ liệu công khai, hộp thư và bộ đếm cấp mã. Lưu tại nơi được phép, hạn chế truy cập. Bản sao lưu không phải chức năng phục hồi tự động; việc phục hồi cần được quản trị viên kỹ thuật kiểm tra và thực hiện theo quy trình được phê duyệt.</p><p>Liên hệ HĐND Phường 1 Bảo Lộc qua hộp thư công vụ: <a href="mailto:hdndp1baoloc@lamdong.gov.vn">hdndp1baoloc@lamdong.gov.vn</a>.</p></div>
@@ -1050,7 +1069,7 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
             <h3><i class="fa-solid fa-inbox"></i> 1. Hộp thư tiếp nhận kiến nghị</h3>
             <button class="btn btn-light" onclick="renderAdmin()">Làm mới</button>
         </div>
-        <div class="actions"><button class="btn btn-purple" onclick="exportInbox()">Xuất Excel kiến nghị trực tuyến (mẫu 01)</button></div><div id="inboxTable"></div>
+        <div class="actions"><button class="btn btn-purple" onclick="exportInbox()">Xuất Excel kiến nghị trực tuyến (mẫu 01)</button></div><p id="adminInboxScope" aria-live="polite"></p><div id="inboxTable"></div>
     </div>
 
     <div class="panel">
@@ -2220,8 +2239,8 @@ function renderPublicTable(data,admin=false){
             <thead>
                 <tr>
                     <th>Mã kiến nghị</th>
-                    <th>Địa bàn</th>
-                    <th>Lĩnh vực và nội dung kiến nghị</th>
+                    <th scope="col">Địa bàn</th>
+                    <th scope="col">Nội dung kiến nghị</th>
                     <th>Cơ quan tham mưu giải quyết</th>
                     <th class="petition-status">Trạng thái</th>
                     <th class="petition-actions">Thao tác</th>
@@ -2538,25 +2557,28 @@ function oldRenderDashboard(){
    12. QUẢN TRỊ KIẾN NGHỊ
    ========================================================= */
 
+let adminInboxFilter = "all";
+function inboxGroup(r){
+    const status=normalize(r.status), follow=normalize(r.follow);
+    if(status==='da tiep nhan'||!status)return 'new';
+    if(status==='khong thuoc doi tuong kien nghi')return 'done';
+    if(['done','explained'].includes(statusType(r.status)) && (follow==='khong'||!follow))return 'done';
+    return 'progress';
+}
+function setAdminInboxFilter(group){
+    if(!isAdmin()||!['all','new','progress','done'].includes(group))return;
+    adminInboxFilter=group;renderAdmin();
+    document.querySelector('#adminStats button[data-group="'+group+'"]')?.focus({preventScroll:true});
+}
 function renderAdmin(){
-
     if(!isAdmin())return;
-
     if(!CONFIG.online)inbox=loadLocal(LOCAL_INBOX);
-
-    const data=[...inbox].sort((a,b)=>
-        String(b.createdAt).localeCompare(String(a.createdAt))
-    );
-
-    statCards("adminStats",[
-        ["Kiến nghị trực tuyến",num(data.length),"fa-inbox","#2563eb"],
-        ["Mới tiếp nhận",num(data.filter(r=>r.status==="Đã tiếp nhận").length),
-            "fa-envelope","#d97706"],
-        ["Đang giải quyết",num(data.filter(r=>r.status==="Đang giải quyết").length),
-            "fa-clock","#7c3aed"],
-        ["Đã giải quyết",num(data.filter(r=>r.status==="Đã giải quyết").length),
-            "fa-circle-check","#059669"]
-    ]);
+    const all=[...inbox].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+    const groups=all.map(inboxGroup);
+    const cards=[['all','Tổng kiến nghị trực tuyến',all.length,'fa-inbox','#2563eb'],['new','Chưa xử lý',groups.filter(x=>x==='new').length,'fa-envelope','#d97706'],['progress','Đang theo dõi, xử lý',groups.filter(x=>x==='progress').length,'fa-clock','#7c3aed'],['done','Hoàn thành xử lý',groups.filter(x=>x==='done').length,'fa-circle-check','#059669']];
+    $('adminStats').innerHTML=cards.map(([key,label,value,icon,color])=>`<button type="button" class="stat admin-filter-card" data-group="${key}" aria-pressed="${adminInboxFilter===key}" onclick="setAdminInboxFilter('${key}')" style="color:${color}"><div class="stat-icon"><i class="fa-solid ${icon}"></i></div><strong>${num(value)}</strong><small>${esc(label)}</small></button>`).join('');
+    const data=all.filter(r=>adminInboxFilter==='all'||inboxGroup(r)===adminInboxFilter);
+    $('adminInboxScope').textContent=`${cards.find(c=>c[0]===adminInboxFilter)[1]}: ${data.length}/${all.length} hồ sơ. Xuất Excel vẫn bao gồm toàn bộ hộp thư.`;
 
     $("inboxTable").innerHTML=data.length?`
         <div class="table-wrap">
@@ -2593,7 +2615,7 @@ function renderAdmin(){
             </tbody>
         </table>
         </div>
-    `:empty("Chưa có kiến nghị trực tuyến.");
+    `:empty(all.length?"Không có hồ sơ trong nhóm đang chọn.":"Chưa có kiến nghị trực tuyến.");
 
     $("adminPublicTable").innerHTML=
         renderPublicTable(publicRecords,true);
