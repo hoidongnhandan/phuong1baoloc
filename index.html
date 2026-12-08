@@ -660,6 +660,49 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 @media(max-width:1000px){.grid2{grid-template-columns:1fr}}@media(max-width:600px){.hero{padding:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat strong{font-size:26px}.chart{height:300px}}@media print{.hero{background:white;color:#123b63}.hero h2,.hero p,.hero .eyebrow{color:#123b63}}
 
 .table-wrap td:first-child{overflow-wrap:anywhere;min-width:130px}.table-wrap .btn{white-space:nowrap;min-width:52px}
+
+/* Bảng kiến nghị công khai: bố cục riêng, không ảnh hưởng bảng nghiệp vụ */
+.public-table-wrap{overflow-x:auto;border-radius:14px}
+.public-table{table-layout:fixed;min-width:1050px}
+.public-table th{padding:13px 12px;font-size:12px;vertical-align:middle;line-height:1.5}
+.public-table td{padding:15px 12px;font-size:13px;line-height:1.65;vertical-align:top;overflow-wrap:break-word}
+.public-table td:first-child{min-width:0;overflow-wrap:anywhere}
+.public-table .petition-code{color:#174e78;font-weight:650;font-size:12px;line-height:1.6}
+.public-table .petition-area{font-weight:600;color:#334155}
+.public-table .petition-field{display:inline-block;max-width:100%;padding:3px 9px;margin-bottom:7px;border-radius:6px;background:#e5f2fa;color:#155780;font-size:11px;font-weight:650;line-height:1.5}
+.public-table .petition-title{display:block;color:#123b63;font-weight:700;margin-bottom:3px}
+.public-table .petition-content{color:#334155}
+.public-table .petition-agency{color:#334155;font-size:12px}
+.public-table .petition-status,.public-table .petition-actions{text-align:center}
+.public-table .badge{max-width:100%;padding:5px 8px;line-height:1.5;text-align:center;overflow-wrap:normal}
+.public-table .petition-actions{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}
+.public-table .petition-actions .btn{min-width:0;max-width:100%;padding:8px 5px;font-size:12px;margin-bottom:5px;white-space:normal}
+.public-table-admin{min-width:1160px}
+.public-table tbody tr:last-child td{border-bottom:0}
+@media print{.public-table,.public-table-admin{min-width:0}.public-table td,.public-table th{padding:6px;font-size:10px}}
+
+/* Bố cục thống nhất cho trang chủ, tra cứu và Dashboard */
+.public-table{width:100%;min-width:1100px;table-layout:fixed}
+.public-table th,.public-table td{padding-left:10px;padding-right:10px}
+.public-table .petition-actions{padding-left:3px;padding-right:3px}
+.public-table .petition-status{overflow-wrap:anywhere}
+.public-table .badge{overflow-wrap:anywhere}
+#summaryTable .summary-group{margin-top:24px}
+#summaryTable .summary-group h3{margin:0 0 12px}
+#summaryTable .summary-wrap{overflow-x:auto;margin:0;border-radius:12px}
+#summaryTable .summary-table{width:100%;min-width:780px;table-layout:fixed}
+#summaryTable .summary-table th,#summaryTable .summary-table td{padding:13px 12px;vertical-align:middle;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+#summaryTable .summary-table th{height:56px;font-size:12px}
+#summaryTable .summary-table td{height:50px;font-size:13px}
+#summaryTable .summary-table th:first-child,#summaryTable .summary-table td:first-child{text-align:left;min-width:0}
+#summaryTable .summary-table td:nth-child(2){font-weight:700;color:#123b63}
+#summaryTable .summary-table td:nth-child(3),#summaryTable .summary-table td:nth-child(5){color:#08754f}
+#summaryTable .summary-table td:nth-child(4),#summaryTable .summary-table td:nth-child(6){color:#9a570b}
+#summaryTable .summary-table tr:last-child td{border-bottom:0}
+#guide .guide-steps{padding-left:22px;line-height:1.8;margin:10px 0}
+#guide .guide-steps li{margin:6px 0}
+#guide .guide-note{background:#eef6fb;border-left:3px solid #17668a;padding:12px 15px;border-radius:8px;margin-top:12px}
+@media print{#summaryTable .summary-table,.public-table{min-width:0}#summaryTable .summary-table th,#summaryTable .summary-table td{padding:6px;font-size:10px;height:auto}}
 </style>
 </head>
 
@@ -980,29 +1023,13 @@ nav{background:#fffffff2;backdrop-filter:blur(14px)}
 <!-- HƯỚNG DẪN -->
 
 <section id="guide" class="page">
-    <div class="hero">
-        <h2>Hướng dẫn sử dụng hệ thống</h2>
-        <p>Hỗ trợ cử tri tiếp cận thông tin và gửi kiến nghị thuận tiện.</p>
-    </div>
-
-    <div class="panel">
-        <h3>Đối với cử tri và Nhân dân</h3>
-        <p>1. Chọn chức năng Gửi kiến nghị cử tri.</p>
-        <p>2. Điền đầy đủ thông tin và trình bày rõ nội dung kiến nghị.</p>
-        <p>3. Gửi kiến nghị và lưu lại mã tiếp nhận.</p>
-        <p>4. Sử dụng mã tiếp nhận để theo dõi trạng thái xử lý.</p>
-        <p>5. Tra cứu kết quả giải quyết đã được công khai.</p>
-        <p>Người dân không bắt buộc đăng nhập để gửi kiến nghị hoặc tra cứu.</p>
-    </div>
-
-    <div class="panel">
-        <h3>Đối với quản trị viên</h3>
-        <p>
-            Đăng nhập tại góc trên bên phải để tiếp nhận kiến nghị mới,
-            phân loại, chuyển xử lý, cập nhật kết quả trả lời,
-            kiểm duyệt nội dung công khai và quản lý dữ liệu Excel.
-        </p>
-    </div>
+    <div class="hero"><div class="eyebrow">CỔNG THÔNG TIN KIẾN NGHỊ CỬ TRI</div><h2>Hướng dẫn sử dụng hệ thống</h2><p>Nghe cử tri nói – Hiểu cử tri cần – Đồng hành cùng Nhân dân</p></div>
+    <div class="panel"><h3>1. Giới thiệu và quy trình quản lý</h3><p>Hệ thống hỗ trợ HĐND Phường 1 Bảo Lộc tiếp nhận, quản lý, theo dõi, công khai và giám sát việc giải quyết kiến nghị cử tri; liên thông sổ Excel, Website và Dashboard.</p><p><strong>Quy trình nghiệp vụ:</strong> Tiếp nhận → Kiểm tra, phân loại → Chuyển cơ quan có thẩm quyền → Theo dõi, đôn đốc → Cập nhật kết quả → Đối chiếu, duyệt công khai → Tổng hợp, giám sát.</p><p>Việc chuyển văn bản, đôn đốc và giải quyết thuộc trách nhiệm của cơ quan, cán bộ được phân công; Website hỗ trợ quản lý, không thay thế văn bản chính thức.</p></div>
+    <div class="panel"><h3>2. Dành cho cử tri và Nhân dân</h3><ol class="guide-steps"><li>Chọn Gửi kiến nghị cử tri. Không cần đăng nhập tài khoản quản trị.</li><li>Nhập họ tên, số điện thoại, địa chỉ liên hệ đầy đủ; email không bắt buộc. Chọn địa bàn phát sinh và lĩnh vực; nhập tiêu đề, nội dung cụ thể.</li><li>Đọc và xác nhận nội dung đồng ý cung cấp thông tin, sau đó gửi kiến nghị. Chờ thông báo tiếp nhận và lưu mã hồ sơ. Mã trực tuyến mới có dạng KN-YYYY-TT-NNNN.</li><li>Sử dụng chức năng theo dõi với mã đã nhận trên cùng trình duyệt hoặc tài khoản đã gửi. Không xóa dữ liệu trình duyệt nếu còn cần theo dõi hồ sơ riêng.</li><li>Chọn Tra cứu kiến nghị để tìm nội dung đã công khai theo mã, từ khóa, địa bàn, lĩnh vực hoặc trạng thái; chọn Xem để đọc chi tiết.</li></ol><div class="guide-note">Email tự động và tệp đính kèm chưa được triển khai. Việc không cung cấp email không làm mất quyền gửi kiến nghị. Mã tiếp nhận không đồng nghĩa với việc kiến nghị đã được giải quyết.</div></div>
+    <div class="panel"><h3>3. Dành cho quản trị viên</h3><ol class="guide-steps"><li>Đăng nhập bằng tài khoản quản trị được cấp tại góc trên bên phải.</li><li>Kiểm tra hộp thư tiếp nhận kiến nghị trực tuyến; rà soát nội dung, thông tin liên hệ, địa bàn, lĩnh vực và thẩm quyền; giữ nguyên mã khi đưa vào sổ Excel.</li><li>Thực hiện chuyển xử lý theo quy trình công vụ; ghi nhận văn bản chuyển, cơ quan chủ trì, đơn vị tham mưu, thời hạn và các lần đôn đốc trong sổ quản lý.</li><li>Trong Hồ sơ quản lý và lịch sử hoặc hộp thư tiếp nhận, cập nhật kết quả, đơn vị tham mưu, số hiệu văn bản, ngày phản hồi và nội dung trả lời; xác định còn cần tiếp tục theo dõi hay không.</li><li>Đối chiếu với văn bản và tài liệu thực tế trước khi xác nhận kết quả. Chỉ chọn công khai sau khi đã rà soát nội dung; dùng chức năng Gỡ khi cần thu hồi bản công khai.</li></ol></div>
+    <div class="panel"><h3>4. Đồng bộ Excel và Website</h3><ol class="guide-steps"><li>Sử dụng sổ Excel liên thông; cập nhật các sheet tiếp nhận, chuyển xử lý, theo dõi, kiểm tra kết quả và công khai. Kiểm tra công thức và dữ liệu trước khi lưu.</li><li>Trong Trung tâm đồng bộ Excel, chọn tệp .xlsx. Sheet 09_DU_LIEU_WEB chứa dữ liệu đã duyệt công khai; các sheet nghiệp vụ 01–05 phục vụ thống kê quản trị.</li><li>Chọn Đồng bộ tăng dần, kiểm tra số hồ sơ thêm mới, cập nhật, không đổi và xung đột trước khi xác nhận. Mã vắng mặt không bị tự động xóa; xử lý xung đột trước khi đồng bộ lại.</li><li>Dùng Xuất Excel kiến nghị trực tuyến để bổ sung vào sổ chính thức; dùng Xuất thay đổi về Excel để đối chiếu và cập nhật các thay đổi phát sinh trên Website. Không tạo mã mới cho hồ sơ đã có mã.</li><li>Dùng Xuất Excel tổng hợp, Xuất lịch sử hoặc Tải mẫu Excel theo nhu cầu nghiệp vụ.</li></ol><div class="guide-note">Không tải sổ nội bộ hoặc bản sao lưu chứa thông tin cá nhân lên kho mã nguồn công khai. Nếu đồng bộ báo lỗi, kiểm tra dữ liệu đã lưu trước khi thực hiện lại.</div></div>
+    <div class="panel"><h3>5. Sử dụng Dashboard</h3><p>Chọn bộ lọc năm, địa bàn, lĩnh vực, đợt tiếp xúc/nguồn, đơn vị tham mưu và kết quả. Dashboard công khai chỉ thống kê dữ liệu đã công khai; quản trị viên được xem dữ liệu quản lý theo mã.</p><ul class="guide-steps"><li><strong>Kiến nghị thực tế:</strong> tổng mã trừ hồ sơ được phân loại không thuộc đối tượng kiến nghị.</li><li><strong>Đã phản hồi / Chưa phản hồi:</strong> phân biệt theo dữ liệu ngày phản hồi đã ghi nhận.</li><li><strong>Đã giải quyết xong:</strong> gồm đã thực hiện xong và đã giải quyết dứt điểm.</li><li><strong>Hoàn thành theo dõi:</strong> hồ sơ xác định không còn phải theo dõi; với dữ liệu thiếu trường theo dõi, hệ thống sử dụng nhóm trạng thái kết quả để thống kê. Không đồng nghĩa với đã thực hiện xong.</li><li><strong>Cần giám sát:</strong> kiến nghị thực tế chưa thuộc nhóm hoàn thành theo dõi.</li><li><strong>Tỷ lệ phản hồi và kết thúc theo dõi:</strong> tính trên số kiến nghị thực tế trong phạm vi lọc.</li></ul><p>Các bảng theo lĩnh vực, đơn vị tham mưu, đợt tiếp xúc/nguồn và địa bàn dùng chung cấu trúc; số liệu thay đổi theo bộ lọc.</p></div>
+    <div class="panel"><h3>6. Công khai, bảo mật và sao lưu</h3><p>Không công khai họ tên, số điện thoại, email, địa chỉ liên hệ hoặc thông tin cá nhân trong nội dung, tiêu đề và văn bản trả lời. Kiểm tra từng hồ sơ trước khi duyệt. Chỉ cán bộ được phân quyền thực hiện cập nhật.</p><p>Định kỳ sử dụng chức năng Sao lưu để tải bản JSON gồm dữ liệu đồng bộ, dữ liệu công khai, hộp thư và bộ đếm cấp mã. Lưu tại nơi được phép, hạn chế truy cập. Bản sao lưu không phải chức năng phục hồi tự động; việc phục hồi cần được quản trị viên kỹ thuật kiểm tra và thực hiện theo quy trình được phê duyệt.</p><p>Liên hệ HĐND Phường 1 Bảo Lộc qua hộp thư công vụ: <a href="mailto:hdndp1baoloc@lamdong.gov.vn">hdndp1baoloc@lamdong.gov.vn</a>.</p></div>
 </section>
 
 <!-- QUẢN TRỊ -->
@@ -2183,37 +2210,36 @@ function renderPublicTable(data,admin=false){
     if(!data.length)return empty("Chưa có kiến nghị phù hợp.");
 
     return `
-        <div class="table-wrap">
-        <table>
+        <div class="table-wrap public-table-wrap">
+        <table class="public-table ${admin?'public-table-admin':''}">
+            <colgroup>
+                <col style="width:10%"><col style="width:10%">
+                <col style="width:55%"><col style="width:10%">
+                <col style="width:10%"><col style="width:5%">
+            </colgroup>
             <thead>
                 <tr>
                     <th>Mã kiến nghị</th>
-                    <th>Địa bàn / Lĩnh vực</th>
-                    <th style="min-width:250px">Nội dung kiến nghị</th>
+                    <th>Địa bàn</th>
+                    <th>Lĩnh vực và nội dung kiến nghị</th>
                     <th>Cơ quan tham mưu giải quyết</th>
-                    <th>Trạng thái</th>
-                    <th>Thao tác</th>
+                    <th class="petition-status">Trạng thái</th>
+                    <th class="petition-actions">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 ${data.map(r=>`
                     <tr>
-                        <td>${esc(r.code)}</td>
+                        <td class="petition-code">${esc(r.code)}</td>
+                        <td class="petition-area">${esc(r.area||"—")}</td>
                         <td>
-                            <strong>${esc(r.area||"—")}</strong><br>
-                            <span class="muted">
-                                ${esc(r.field||"Chưa phân loại")}
-                            </span>
+                            <span class="petition-field">${esc(r.field||"Chưa phân loại")}</span>
+                            ${r.title && normalize(r.title)!==normalize([r.field,r.area].filter(Boolean).join(" – ")) && normalize(r.title)!==normalize(r.field) ? `<strong class="petition-title">${esc(r.title)}</strong>` : ""}
+                            <div class="petition-content">${esc(String(r.content||"").slice(0,400))}${String(r.content||"").length>400?"…":""}</div>
                         </td>
-                        <td>
-                            <strong>${esc(r.title||"")}</strong>
-                            <div>${esc(String(r.content||"").slice(0,400))}
-                                ${String(r.content||"").length>400?"…":""}
-                            </div>
-                        </td>
-                        <td>${esc(r.agency||"—")}</td>
-                        <td>${badge(r.status)}</td>
-                        <td>
+                        <td class="petition-agency">${esc(r.agency||"—")}</td>
+                        <td class="petition-status">${badge(r.status)}</td>
+                        <td class="petition-actions">
                             <button class="btn btn-light"
                                 data-action="view" data-id="${esc(r.id)}">
                                 Xem
@@ -3178,7 +3204,7 @@ function renderDashboard(){
  const colors=['#2563eb','#059669','#d97706','#7c3aed','#dc2626','#0891b2','#64748b'];
  function plot(id,items,type='bar'){const panel=$(id).closest('.panel');panel.hidden=items.filter(x=>x[1]>0).length<2;if(panel.hidden){if(charts[id]){charts[id].destroy();delete charts[id];}return;}drawChart(id,type,items.map(x=>x[0]),items.map(x=>x[1]),items.map((x,i)=>colors[i%colors.length]));}
  plot('statusChart',grouped(actual,'status'),'doughnut');plot('fieldChart',grouped(actual,'field'));plot('areaChart',grouped(actual,'area'));plot('agencyChart',grouped(actual,'agency'));plot('meetingChart',grouped(actual,'meeting'));plot('followChart',[['Hoàn thành theo dõi',t.done],['Cần giám sát',t.follow]],'doughnut');
- $('summaryTable').innerHTML=['field','agency','meeting','area'].map((k,i)=>{const g=grouped(actual,k);if(g.length<2)return '';return `<h3>${['Theo lĩnh vực','Theo đơn vị tham mưu','Theo đợt tiếp xúc / nguồn','Theo địa bàn'][i]}</h3><div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Tổng</th><th>Đã phản hồi</th><th>Chưa phản hồi</th><th>Hoàn thành theo dõi</th><th>Cần giám sát</th></tr></thead><tbody>${g.map(([name])=>{const v=metrics(actual.filter(r=>(r[k]||'Chưa phân loại')===name));return `<tr><td>${esc(name)}</td><td>${v.actual}</td><td>${v.replied}</td><td>${v.pending}</td><td>${v.done}</td><td>${v.follow}</td></tr>`;}).join('')}</tbody></table></div>`;}).join('')||empty();
+ $('summaryTable').innerHTML=['field','agency','meeting','area'].map((k,i)=>{const g=grouped(actual,k);if(!g.length)return '';return `<div class="summary-group"><h3>${['Theo lĩnh vực','Theo đơn vị tham mưu','Theo đợt tiếp xúc / nguồn','Theo địa bàn'][i]}</h3><div class="table-wrap summary-wrap"><table class="summary-table"><colgroup><col style="width:30%"><col style="width:10%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"></colgroup><thead><tr><th scope="col">Nhóm</th><th scope="col">Tổng</th><th scope="col">Đã phản hồi</th><th scope="col">Chưa phản hồi</th><th scope="col">Hoàn thành theo dõi</th><th scope="col">Cần giám sát</th></tr></thead><tbody>${g.map(([name])=>{const v=metrics(actual.filter(r=>(r[k]||'Chưa phân loại')===name));return `<tr><td>${esc(name)}</td><td>${v.actual}</td><td>${v.replied}</td><td>${v.pending}</td><td>${v.done}</td><td>${v.follow}</td></tr>`;}).join('')}</tbody></table></div></div>`;}).join('')||empty();
 }
 const intakeHeaders=['Mã kiến nghị','Ngày tiếp nhận','Nguồn tiếp nhận','Đợt/Hội nghị tiếp xúc cử tri','Họ tên/đại diện (nếu cần)','Thông tin liên hệ (nếu cần)','Địa bàn/TDP','Địa điểm phát sinh','Lĩnh vực','Nội dung kiến nghị (tóm tắt, rõ ý)','Tài liệu kèm theo/đường dẫn lưu trữ','Số lượng ý kiến cùng nội dung','Đơn vị/cơ quan có thẩm quyền dự kiến','Phân loại thẩm quyền','Người/đầu mối ghi nhận','Địa chỉ liên hệ (nội bộ)'];
 function addSheet(wb,name,rows){const sh=XLSX.utils.aoa_to_sheet(rows,{cellDates:true,dateNF:"dd/mm/yyyy"});sh['!cols']=Array.from({length:Math.max(...rows.map(r=>r.length))},(_,i)=>({wch:i===9?70:25}));XLSX.utils.book_append_sheet(wb,sh,name);}
